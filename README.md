@@ -1,3 +1,5 @@
+> Read the full article on Numoru: https://numoru.com/en/contributions/mcp-templates-chatbots-enterprise
+
 # mcp-templates-es
 
 **Ten production-ready Model Context Protocol (MCP) servers** for Spanish-speaking enterprise use cases.
