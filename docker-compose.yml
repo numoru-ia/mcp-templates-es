@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mcp
+      POSTGRES_PASSWORD: mcp
+      POSTGRES_DB: mcp
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./shared/migrations:/docker-entrypoint-initdb.d:ro
+
+  redis:
+    image: redis:7-alpine
+
+  mcp-crm:
+    build:
+      context: .
+      dockerfile: templates/mcp-crm/Dockerfile
+    environment:
+      DATABASE_URL: postgres://mcp:mcp@postgres:5432/mcp?sslmode=disable
+    depends_on: [postgres]
+    ports: ["8081:8080"]
+
+volumes:
+  pg_data:
